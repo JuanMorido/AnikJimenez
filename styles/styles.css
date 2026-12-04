@@ -797,6 +797,9 @@ em { font-style: italic; }
   align-items: center;
   gap: 14px 20px;
 }
+.book-actions-stack {
+  flex-direction: column;
+}
 .book-more {
   width: 100%;
   margin-top: 22px;
