@@ -1427,6 +1427,28 @@ body.modal-open { overflow: hidden; }
   font-style: italic;
   color: var(--marron-gris);
 }
+.legal-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.legal-doc th,
+.legal-doc td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  vertical-align: top;
+  text-align: left;
+}
+.legal-doc th {
+  background: var(--sand-2);
+  color: var(--azul-mar);
+  font-weight: 600;
+}
+.legal-doc code {
+  font-size: 0.92em;
+}
 .legal-check {
   display: flex;
   gap: 10px;
@@ -1446,6 +1468,53 @@ body.modal-open { overflow: hidden; }
   accent-color: var(--azul-mar);
 }
 .legal-check a {
+  color: var(--azul-mar);
+  border-bottom: 1px solid var(--celeste);
+}
+.contact-form .legal-check {
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+.contact-form .legal-check input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1.5px solid #b9b9b9;
+  border-radius: 50%;
+  background: var(--blanco);
+  display: grid;
+  place-items: center;
+}
+.contact-form .legal-check input[type="checkbox"]:checked {
+  border-color: var(--azul-mar);
+  background: radial-gradient(circle, var(--azul-mar) 0 5px, transparent 5.5px);
+}
+.contact-form .legal-check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--azul-mar);
+  outline-offset: 2px;
+}
+.consent-title {
+  margin: 18px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.consent-help {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.consent-policy {
+  margin: 2px 0 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.consent-policy a {
   color: var(--azul-mar);
   border-bottom: 1px solid var(--celeste);
 }

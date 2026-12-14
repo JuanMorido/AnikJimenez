@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/styles.css?v=20261119b" />
+  <link rel="stylesheet" href="styles/styles.css?v=20261214b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,9 +87,14 @@
               <label for="msg">Mensaje</label>
               <textarea id="msg" name="Mensaje" placeholder="Comparte conmigo" required></textarea>
             </div>
+            <input type="hidden" name="Novedades" id="novedades-estado" value="No" />
             <label class="legal-check">
-              <input type="checkbox" name="Autorización" value="Sí, autorizo el tratamiento de mis datos personales conforme a la Política de tratamiento de datos personales." required />
-              <span>Autorizo el tratamiento de mis datos personales de acuerdo con la <a href="privacidad.html">Política de tratamiento de datos personales</a>.</span>
+              <input type="checkbox" name="Autorización" value="Sí. He leído y acepto la Política de Tratamiento de Datos Personales y autorizo a Anik Jiménez Marulanda a tratar mis datos para gestionar y responder mi mensaje." required />
+              <span>He leído y acepto la <a href="privacidad.html">Política de Tratamiento de Datos Personales</a> y autorizo a Anik Jiménez Marulanda a tratar mis datos para gestionar y responder mi mensaje.</span>
+            </label>
+            <label class="legal-check">
+              <input type="checkbox" id="novedades" />
+              <span>Quiero recibir por correo electrónico novedades sobre libros, publicaciones, actividades y contenidos de Anik. Entiendo que esta opción es voluntaria y puedo retirar mi autorización en cualquier momento.</span>
             </label>
             <button class="btn" type="submit">Enviar mensaje <span>→</span></button>
             <p class="form-note" role="status" hidden>Gracias, recibí tu mensaje.</p>
@@ -119,7 +124,15 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    conectarFormulario(document.getElementById('contacto-form'), 'Mensaje desde Contacto — anikjimenez.com');
+    const contactoForm = document.getElementById('contacto-form');
+    const novedades = document.getElementById('novedades');
+    const novedadesEstado = document.getElementById('novedades-estado');
+    contactoForm.addEventListener('submit', () => {
+      novedadesEstado.value = novedades.checked
+        ? 'Sí. Quiero recibir por correo electrónico novedades sobre libros, publicaciones, actividades y contenidos de Anik.'
+        : 'No';
+    });
+    conectarFormulario(contactoForm, 'Mensaje desde Contacto — anikjimenez.com');
 
     // Buscador de ciudad, el mismo de "Ahora es tu turno".
     (() => {
